@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% block body_class %}view-bg{% endblock %}
+
+{% block content %}
+<div class="container mt-5 p-4  border border-2 border-light  w-75 ">
+
+    <div class="container w-50 ">
+        <img src="{{recipe.image.url}}" height="300px" width="100%">
+    </div>
+      <div class="container w-50 fs-1 fw-bold text-center">
+        {{recipe.name}}
+    </div>
+    <div class="container w-50 fs-5 mt-2">
+        <h4>Ingredients</h4>
+        {{recipe.ingredients}}
+    </div>
+   <div class="container w-50 fs-5 mt-3">
+        <h4>Instructions</h4>
+        {{recipe.instructions}}
+    </div>
+   <div class="container w-50 fs-5 mt-3">
+        <h4>Meal Type</h4>
+        {{recipe.meal_type}}
+    </div>
+    <div class="container w-50 fs-5 mt-3">
+        <h4>Cuisine</h4>
+        {{recipe.cuisine}}
+    </div>
+
+
+
+
+
+   <div class="container w-50 fs-5 mt-3">
+    {% if user.is_authenticated %}
+    {% if user.is_superuser == False %}
+
+    <div class="d-flex justify-content-center">
+        <a href="{% url 'app1:addreview' recipe.id %}" class="btn btn-danger">Review</a>
+    </div>
+
+
+    {% endif %}
+    {% endif %}
+   </div>
+
+    {% for review in reviews %}
+        <div class="border p-2 mb-2">
+            <strong>{{ review.user.username }}</strong><br>
+            {{ review.comment }} {{ review.rating }}
+        </div>
+    {% empty %}
+        <p>No reviews yet.</p>
+    {% endfor %}
+
+
+    </div>
+
+{% endblock %}

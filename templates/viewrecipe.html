@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block body_class %}view-bg{% endblock %}
+{% block content %}
+<div class="container mt-5 p-5 text-left  border-light w-75">
+<h1>Recipe List</h1>
+    <ol>
+    {% for i in recipes %}
+    <li><a href="{% url 'app1:detail' i.id %}">{{i.name}}</a> </li>
+
+     {% endfor %}
+    </ol>
+</div>
+{% endblock %}

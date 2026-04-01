@@ -1,0 +1,20 @@
+body{
+ background-image: url('../images/bg-1.jpg');
+ background-size: cover;
+ background-position: center;
+  background-attachment: fixed;
+  color:black;
+}
+.navbar-light .navbar-brand{
+color:black;
+}
+.navbar-light .navbar-nav .nav-link {
+color:black;
+}
+.view-bg{
+background-image: url('../images/bg-2.jpg');
+ background-size: cover;
+ background-position: center;
+  background-attachment: fixed;
+
+}
